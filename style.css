@@ -543,21 +543,25 @@ body {
     text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8);
 }
 
-/* Jarak Orbit untuk 4 kartu agar saling berdekatan namun tetap nyaman dilihat */
+/* Jarak Orbit untuk 5 kartu (360° / 5 = 72°) agar tidak saling berdempetan */
 .item1 {
-    transform: rotateY(0deg) translateZ(170px);
+    transform: rotateY(0deg) translateZ(340px);
 }
 
 .item2 {
-    transform: rotateY(90deg) translateZ(170px);
+    transform: rotateY(72deg) translateZ(340px);
 }
 
 .item3 {
-    transform: rotateY(180deg) translateZ(170px);
+    transform: rotateY(144deg) translateZ(340px);
 }
 
 .item4 {
-    transform: rotateY(270deg) translateZ(170px);
+    transform: rotateY(216deg) translateZ(340px);
+}
+
+.item5 {
+    transform: rotateY(288deg) translateZ(340px);
 }
 
 /* =========================================
@@ -1070,21 +1074,25 @@ body {
         font-size: 0.95rem;
     }
 
-    /* Menyesuaikan jarak orbit di HP untuk 4 kartu */
+    /* Menyesuaikan jarak orbit di HP untuk 5 kartu */
     .item1 {
-        transform: rotateY(0deg) translateZ(140px);
+        transform: rotateY(0deg) translateZ(200px);
     }
 
     .item2 {
-        transform: rotateY(90deg) translateZ(140px);
+        transform: rotateY(72deg) translateZ(200px);
     }
 
     .item3 {
-        transform: rotateY(180deg) translateZ(140px);
+        transform: rotateY(144deg) translateZ(200px);
     }
 
     .item4 {
-        transform: rotateY(270deg) translateZ(140px);
+        transform: rotateY(216deg) translateZ(200px);
+    }
+
+    .item5 {
+        transform: rotateY(288deg) translateZ(200px);
     }
 
     #main-content {
@@ -2953,5 +2961,196 @@ body {
 
     .signoff-name {
         font-size: 1.8rem;
+    }
+}
+
+/* =========================================
+   SECTION: VIDEO MEMORIES (2 VIDEO BERDAMPINGAN)
+========================================= */
+.video-memories-section {
+    padding-top: 10px;
+}
+
+.video-memories-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    max-width: 560px;
+    margin: 0 auto;
+}
+
+.video-card {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 182, 193, 0.35);
+    border-radius: 16px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.video-card:hover {
+    transform: translateY(-4px);
+    border-color: #ffb6c1;
+    box-shadow: 0 10px 28px rgba(255, 182, 193, 0.25);
+}
+
+.video-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #0a0a0a;
+    cursor: pointer;
+}
+
+.memory-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.video-controls-overlay {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    display: flex;
+    gap: 6px;
+    z-index: 5;
+}
+
+.video-ctrl-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: rgba(15, 10, 20, 0.65);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+    transition: background 0.25s ease, border-color 0.25s ease, transform 0.2s ease, color 0.25s ease;
+}
+
+.video-ctrl-btn:hover {
+    background: rgba(255, 182, 193, 0.35);
+    border-color: #ffb6c1;
+    transform: scale(1.08);
+}
+
+.video-ctrl-btn.is-unmuted {
+    background: rgba(255, 182, 193, 0.9);
+    border-color: #ffffff;
+    color: #1a0b14;
+    box-shadow: 0 0 12px rgba(255, 182, 193, 0.7);
+}
+
+.video-caption {
+    margin: 10px 4px 2px;
+    font-family: 'Caveat', cursive;
+    font-size: 1.25rem;
+    line-height: 1.25;
+    color: #ffe4ec;
+    text-align: center;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+/* Modal Video Diperbesar */
+#modal-video-wrapper {
+    display: none;
+    position: relative;
+    max-width: 90vw;
+    max-height: 75vh;
+    border-radius: 15px;
+    transform: scale(0.7);
+    transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+#image-modal.show-modal #modal-video-wrapper {
+    transform: scale(1);
+}
+
+#modal-video {
+    display: block;
+    max-width: 90vw;
+    max-height: 75vh;
+    width: auto;
+    height: auto;
+    border-radius: 15px;
+    box-shadow: 0 10px 50px rgba(255, 182, 193, 0.5);
+    background: #000;
+}
+
+.modal-video-close {
+    position: absolute;
+    top: -14px;
+    right: -14px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 182, 193, 0.6);
+    background: rgba(20, 10, 25, 0.85);
+    color: #ffffff;
+    font-size: 1rem;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 10;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.modal-video-close:hover {
+    background: #ffb6c1;
+    color: #1a0b14;
+    transform: scale(1.1);
+}
+
+@media (max-width: 600px) {
+    .video-memories-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .video-card {
+        padding: 7px;
+        border-radius: 13px;
+    }
+
+    .video-frame {
+        border-radius: 9px;
+    }
+
+    .video-controls-overlay {
+        bottom: 6px;
+        right: 6px;
+        gap: 5px;
+    }
+
+    .video-ctrl-btn {
+        width: 30px;
+        height: 30px;
+    }
+
+    .video-ctrl-btn svg {
+        width: 14px;
+        height: 14px;
+    }
+
+    .video-caption {
+        font-size: 1rem;
+        margin: 8px 2px 2px;
     }
 }
